@@ -1,0 +1,19 @@
+@model LoginVm
+@{ ViewData["Title"] = "Sign in"; }
+<section class="login">
+  <div class="plastic" aria-hidden="true">
+    <div class="chipgold"></div>
+    <div class="num">4821 &nbsp;0097 &nbsp;3310 &nbsp;6254</div>
+    <div class="holder">Registered card holder</div>
+  </div>
+  <form asp-action="Login" method="post" class="panel">
+    <h1>Sign in</h1>
+    <p class="muted">Manage card holders and their families.</p>
+    <div class="err" asp-validation-summary="ModelOnly"></div>
+    <label>User name<input asp-for="UserName" autofocus autocomplete="username" /></label>
+    <span class="err" asp-validation-for="UserName"></span>
+    <label>Password<input asp-for="Password" type="password" autocomplete="current-password" /></label>
+    <span class="err" asp-validation-for="Password"></span>
+    <button class="btn">Sign in</button>
+  </form>
+</section>

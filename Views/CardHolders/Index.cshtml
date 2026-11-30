@@ -1,0 +1,24 @@
+@model SearchVm
+@{ ViewData["Title"] = "Search cards"; }
+<h1>Find a card holder</h1>
+<form method="get" class="filters">
+  <label>Holder name<input name="Name" value="@Model.Name" placeholder="e.g. Ravi" /></label>
+  <label>Card number<input name="CardNumber" value="@Model.CardNumber" placeholder="e.g. 4821" /></label>
+  <label>Registered from<input type="date" name="From" value="@Model.From?.ToString("yyyy-MM-dd")" /></label>
+  <label>Registered to<input type="date" name="To" value="@Model.To?.ToString("yyyy-MM-dd")" /></label>
+  <div class="actions"><button class="btn">Search</button><a class="btn ghost" asp-action="Index">Clear</a></div>
+</form>
+<p class="muted">@Model.Results.Count result@(Model.Results.Count == 1 ? "" : "s")</p>
+@if (Model.Results.Count == 0) {
+  <div class="empty">No card holders match. Change the filters or <a asp-action="Create">register a new card holder</a>.</div>
+} else {
+<div class="tablewrap"><table>
+  <thead><tr><th>Card number</th><th>Holder</th><th>Phone</th><th>Registered</th><th></th></tr></thead>
+  <tbody>
+  @foreach (var h in Model.Results) {
+    <tr><td><span class="cardno">@h.CardNumber</span></td><td>@h.HolderName</td><td>@h.Phone</td>
+        <td>@h.RegistrationDate.ToString("dd MMM yyyy")</td>
+        <td><a class="btn small" asp-action="Details" asp-route-id="@h.CardHolderId">Open</a></td></tr>
+  }
+  </tbody></table></div>
+}

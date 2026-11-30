@@ -1,0 +1,45 @@
+@model CardHolder
+@{ ViewData["Title"] = Model.HolderName; var rels = (List<string>)ViewBag.Relationships; }
+<div class="detail">
+  <div class="plastic small">
+    <div class="chipgold"></div>
+    <div class="num">@Model.CardNumber</div>
+    <div class="holder">@Model.HolderName</div>
+  </div>
+  <dl>
+    <dt>Registered</dt><dd>@Model.RegistrationDate.ToString("dd MMM yyyy")</dd>
+    <dt>Date of birth</dt><dd>@(Model.DateOfBirth?.ToString("dd MMM yyyy") ?? "-")</dd>
+    <dt>Gender</dt><dd>@(Model.Gender ?? "-")</dd>
+    <dt>Phone</dt><dd>@(Model.Phone ?? "-")</dd>
+    <dt>Email</dt><dd>@(Model.Email ?? "-")</dd>
+    <dt>Address</dt><dd>@(Model.Address ?? "-")</dd>
+  </dl>
+</div>
+
+<h2>Family members (@Model.Family.Count)</h2>
+@if (Model.Family.Count == 0) { <div class="empty">No family members yet. Add the first one below.</div> }
+else {
+<div class="tablewrap"><table>
+  <thead><tr><th>Name</th><th>Relationship</th><th>Date of birth</th><th>Gender</th><th>Phone</th><th></th></tr></thead>
+  <tbody>
+  @foreach (var m in Model.Family) {
+    <tr><td>@m.MemberName</td><td>@m.Relationship</td><td>@(m.DateOfBirth?.ToString("dd MMM yyyy") ?? "-")</td><td>@m.Gender</td><td>@m.Phone</td>
+      <td><form asp-action="DeleteFamily" method="post" onsubmit="return confirm('Remove this family member?')">
+        <input type="hidden" name="id" value="@m.FamilyMemberId" /><input type="hidden" name="cardHolderId" value="@Model.CardHolderId" />
+        <button class="btn small danger">Remove</button></form></td></tr>
+  }
+  </tbody></table></div>
+}
+
+<form asp-action="AddFamily" method="post" class="panel wide">
+  <h3>Add family member</h3>
+  <input type="hidden" name="CardHolderId" value="@Model.CardHolderId" />
+  <div class="grid">
+    <label>Member name<input name="MemberName" required /></label>
+    <label>Relationship<select name="Relationship" required><option value="">Select</option>@foreach (var r in rels) { <option>@r</option> }</select></label>
+    <label>Date of birth<input name="DateOfBirth" type="date" /></label>
+    <label>Gender<select name="Gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+    <label>Phone<input name="Phone" /></label>
+  </div>
+  <div class="actions"><button class="btn">Add family member</button><a class="btn ghost" asp-action="Index">Back to search</a></div>
+</form>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@ViewData["Title"] - Card Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body class="@(User.Identity.IsAuthenticated ? "" : "auth")">
+@if (User.Identity.IsAuthenticated) {
+  <header class="top">
+    <a class="brand" asp-controller="CardHolders" asp-action="Index"><span class="chip"></span>Card Portal</a>
+    <nav>
+      <a asp-controller="CardHolders" asp-action="Index">Search cards</a>
+      <a asp-controller="CardHolders" asp-action="Create">Register card holder</a>
+    </nav>
+    <form asp-controller="Account" asp-action="Logout" method="post" class="who">
+      <span>@User.Identity.Name</span><button class="btn ghost">Sign out</button>
+    </form>
+  </header>
+}
+<main class="wrap">
+  @if (TempData["ok"] != null) { <div class="note ok">@TempData["ok"]</div> }
+  @if (TempData["err"] != null) { <div class="note bad">@TempData["err"]</div> }
+  @RenderBody()
+</main>
+</body>
+</html>

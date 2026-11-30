@@ -1,0 +1,17 @@
+@model CardHolder
+@{ ViewData["Title"] = "Register card holder"; }
+<h1>Register card holder</h1>
+<form asp-action="Create" method="post" class="panel wide">
+  <div class="err" asp-validation-summary="ModelOnly"></div>
+  <div class="grid">
+    <label>Card number<input asp-for="CardNumber" /><span class="err" asp-validation-for="CardNumber"></span></label>
+    <label>Registration date<input asp-for="RegistrationDate" type="date" /><span class="err" asp-validation-for="RegistrationDate"></span></label>
+    <label>Holder name<input asp-for="HolderName" /><span class="err" asp-validation-for="HolderName"></span></label>
+    <label>Date of birth<input asp-for="DateOfBirth" type="date" /></label>
+    <label>Gender<select asp-for="Gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+    <label>Phone<input asp-for="Phone" /><span class="err" asp-validation-for="Phone"></span></label>
+    <label>Email<input asp-for="Email" /><span class="err" asp-validation-for="Email"></span></label>
+    <label class="full">Address<textarea asp-for="Address" rows="3"></textarea></label>
+  </div>
+  <div class="actions"><button class="btn">Register card holder</button><a class="btn ghost" asp-action="Index">Cancel</a></div>
+</form>
